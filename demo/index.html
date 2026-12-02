@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Buck Bunny · Open Movies</title>
+<meta name="description" content="A demo page for Web Video Downloader with open movies from the Blender Foundation.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://webvideodownloader.github.io/demo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='18 18 72 72'%3E%3Crect width='108' height='108' fill='%232563EB'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M36,34 H60 A8,8 0 0 1 68,42 V53.04 A14,14 0 0 0 53.33,70 H36 A8,8 0 0 1 28,62 V42 A8,8 0 0 1 36,34 Z M43.5,44.5 L56.5,52 L43.5,59.5 Z'/%3E%3Cpath fill='%2322C55E' d='M56,67 A11,11 0 1 0 78,67 A11,11 0 1 0 56,67 Z'/%3E%3Cpath fill='%23fff' d='M65.5,60 H68.5 V66 H72.5 L67,72.5 L61.5,66 H65.5 Z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --brand: #2563EB;
+    --accent: #22C55E;
+    --text: #1A1F36;
+    --muted: #5B6478;
+    --bg: #F3F6FA;
+    --card: #FFFFFF;
+    --border: #E3E8EF;
+    --chip: #E8EFFD;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #E8ECF3;
+      --muted: #A3ACBD;
+      --bg: #11151C;
+      --card: #181D26;
+      --border: #2A313D;
+      --chip: #1E2A44;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--brand); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  header { background: var(--card); border-bottom: 1px solid var(--border); }
+  header .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  header svg { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+  header .name { font-weight: 650; font-size: 17px; }
+  .pill {
+    margin-left: auto; font-size: 13px; font-weight: 600; color: var(--brand);
+    background: var(--chip); padding: 3px 10px; border-radius: 999px;
+  }
+  main { padding: 20px 0 32px; }
+  video {
+    display: block; width: 100%; aspect-ratio: 16 / 9; background: #000;
+    border-radius: 14px; object-fit: contain;
+  }
+  h1 { font-size: 24px; line-height: 1.25; margin: 16px 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; }
+  h3 { font-size: 17px; margin: 12px 0 2px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0; }
+  .license {
+    display: inline-block; margin-top: 10px; font-size: 13px; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px;
+  }
+  .note {
+    margin-top: 24px; background: var(--card); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: 12px; padding: 12px 14px;
+    font-size: 14px; color: var(--muted);
+  }
+  footer { border-top: 1px solid var(--border); padding: 20px 0 32px; font-size: 13px; color: var(--muted); }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <svg viewBox="18 18 72 72" aria-hidden="true">
+      <rect x="0" y="0" width="108" height="108" fill="#2563EB"/>
+      <path fill="#FFFFFF" fill-rule="evenodd" d="M36,34 H60 A8,8 0 0 1 68,42 V53.04 A14,14 0 0 0 53.33,70 H36 A8,8 0 0 1 28,62 V42 A8,8 0 0 1 36,34 Z M43.5,44.5 L56.5,52 L43.5,59.5 Z"/>
+      <path fill="#22C55E" d="M56,67 A11,11 0 1 0 78,67 A11,11 0 1 0 56,67 Z"/>
+      <path fill="#FFFFFF" d="M65.5,60 H68.5 V66 H72.5 L67,72.5 L61.5,66 H65.5 Z"/>
+    </svg>
+    <span class="name">Web Video Downloader</span>
+    <span class="pill">Demo</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <video id="featured" controls playsinline preload="none" poster="big-buck-bunny.jpg"
+           data-hls="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" aria-label="Big Buck Bunny"></video>
+    <h1>Big Buck Bunny</h1>
+    <p class="meta">Blender Foundation · 2008 · Animation · 10 min</p>
+    <span class="license">CC BY 3.0 · <a href="https://peach.blender.org/">peach.blender.org</a></span>
+
+    <h2>More open movies</h2>
+    <div class="card">
+      <video controls playsinline preload="metadata" poster="sintel.jpg" aria-label="Sintel (clip)"
+             src="https://test-videos.co.uk/vids/sintel/mp4/h264/1080/Sintel_1080_10s_10MB.mp4"></video>
+      <h3>Sintel (clip)</h3>
+      <p class="meta">Blender Foundation · 2010 · CC BY 3.0 · <a href="https://durian.blender.org/">durian.blender.org</a></p>
+    </div>
+
+    <p class="note">
+      This page shows how Web Video Downloader works. Open it in the app, play a video and tap the
+      download button. Both films are open movies by the Blender Foundation, shared under the
+      Creative Commons Attribution 3.0 license.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Big Buck Bunny © 2008 Blender Foundation, Sintel © 2010 Blender Foundation, both
+      <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+      Video streams: test-streams.mux.dev and test-videos.co.uk. Player: hls.js (Apache 2.0).</p>
+    <p><a href="../">Web Video Downloader</a> · <a href="../privacy/">Privacy policy</a></p>
+  </div>
+</footer>
+
+<script src="vendor/hls.light.min.js"></script>
+<script>
+  // 主视频是 HLS：支持 MSE 的浏览器用 hls.js，否则交给原生播放
+  (function () {
+    var v = document.getElementById('featured');
+    var src = v.getAttribute('data-hls');
+    if (window.Hls && Hls.isSupported()) {
+      var hls = new Hls();
+      hls.loadSource(src);
+      hls.attachMedia(v);
+    } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+      v.src = src;
+    }
+  })();
+</script>
+</body>
+</html>
