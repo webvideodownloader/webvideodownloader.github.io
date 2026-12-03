@@ -89,7 +89,7 @@
       <a href="../">Web Video Downloader</a>
     </div>
     <h1>Privacy Policy</h1>
-    <div class="meta">Effective date: November 27, 2026 · Last updated: December 2, 2026</div>
+    <div class="meta">Effective date: November 27, 2026 · Last updated: December 3, 2026</div>
   </div>
 </header>
 
@@ -123,10 +123,30 @@
         phone number.</li>
       <li><strong>Download history stays on the device</strong> (apart from the website domain names in the usage
         statistics, see Section 5). For each download the app keeps the address of the
-        video and of the page it came from, its title and thumbnail address, the request details needed to resume it
-        (the page address sent as Referer and the browser’s user agent), the file name, the progress and the times it
-        was added and finished, so that you can pause, resume, open or share it. This list is stored only in the
+        video (and of its separate audio track, if any) and of the page it came from, its title, thumbnail address and
+        chosen quality, the request details needed to resume it (the page address sent as Referer and the browser’s
+        user agent), the file name and location, the progress, the error details if it failed, whether it was
+        interrupted (for example because Android closed the app), and the times it was
+        added and finished, so that you can pause, resume, open or share it. This list is stored only in the
         app’s private storage.</li>
+      <li><strong>Reminders about interrupted downloads.</strong> If the app is closed while downloads are running or
+        waiting (for example because Android ended it, the phone restarted or the app was updated), or Android stops a
+        long download after its time limit, they are paused. Once you have agreed to the terms on first launch, the app
+        checks its download list on your device to remind you about them: up to about every three hours through
+        Android’s job scheduler (Android may run it less often, and not until the app starts again after the phone
+        restarts), when it receives a message from our server that has no title and is not shown, when Android stops a
+        long download, and when the screen turns on or you unlock your phone while the app is still running in the
+        background. A check does not restart downloads. If downloads were interrupted, you are not using the app, the
+        phone is not in landscape orientation (for example while you watch a video) and the app’s notifications are
+        allowed, it shows one reminder, also while the screen is off (whether it appears on the lock screen depends on
+        your Android settings): never between 10 pm and 8 am, at most twice a day, and only once for the same
+        downloads; a download that you resumed and that is interrupted again counts as new. When the app is not
+        running, Android starts it in the background for the check, and the app then makes the same requests to our
+        server as when you open it (see Section 5), such as the update check, the app and ad configuration, notification
+        registration and usage statistics, and starts the Adjust SDK. For this the app stores on your device which
+        interrupted downloads you have already been reminded about or have seen in the app, the date and number of
+        reminders shown that day, whether notifications have ever been allowed, and the date the notification status
+        was last reported. Withdrawing consent (Section 6) stops these checks and deletes this information.</li>
       <li><strong>Saved videos.</strong> Finished videos are saved to the public
         <code>Download/Web Video Downloader</code> folder on your device, where other apps such as your gallery or
         file manager can open them. Unfinished downloads are kept as temporary files in the app-specific storage
@@ -150,8 +170,10 @@
         </tr>
         <tr>
           <td>Notifications<br><span class="muted perm">(POST_NOTIFICATIONS)</span></td>
-          <td>To show download progress, tell you when a download has finished, and show occasional messages from us.
-            You can turn notifications off in Android settings; downloads still work.</td>
+          <td>To show download progress, tell you when a download has finished, remind you about interrupted downloads
+            (Section 2), and show occasional messages from us.
+            You can turn off messages from us in the app’s Settings, or all notifications in Android settings;
+            downloads still work.</td>
         </tr>
         <tr>
           <td>Foreground service<br><span class="muted perm">(FOREGROUND_SERVICE, FOREGROUND_SERVICE_DATA_SYNC)</span></td>
@@ -175,7 +197,8 @@
         <tr>
           <td>Push messaging<br><span class="muted perm">(RECEIVE, WAKE_LOCK)</span></td>
           <td>Added by Firebase Cloud Messaging to receive notifications and briefly keep the device awake while one is
-            delivered.</td>
+            delivered; Android’s job scheduler library (WorkManager) also uses WAKE_LOCK while it runs the periodic
+            check for interrupted downloads (Section 2).</td>
         </tr>
       </table>
     </div>
@@ -189,7 +212,10 @@
       sends that website the information needed to deliver its content, such as your IP address, the browser’s user
       agent (device and Android version), the address of the page and the cookies that website has set. To let
       embedded content such as video players and sign-in widgets work, the browser accepts third-party cookies, which
-      can allow embedded services to recognise you across websites, as in other browsers that allow them.
+      can allow embedded services to recognise you across websites, as in other browsers that allow them. If Android
+      ends a page to free memory, the app reopens the same page automatically when you return to the app, which
+      connects to that website again (if this happens to the same page twice within a minute, the app asks you to
+      reload it instead).
     </p>
     <h3>Requests the app makes itself</h3>
     <p>
@@ -227,25 +253,39 @@
       On first launch the app shows a short summary and asks you to agree before you can use it. Until you agree, the
       app does not create an installation ID, does not start the Adjust or Firebase services described below, does not
       send usage statistics and does not request ads. Whether or not you have agreed, the app asks our server
-      (<code>push.tuanbuito.uk</code>) whether a newer version is available and for its current configuration; those
-      requests contain the app version, your language and, as with any internet request, your IP address, but no
-      identifier of you or your device.
+      (<code>push.tuanbuito.uk</code>) whether a newer version is available and for its current configuration. The
+      update check contains the app version and your language; the configuration request contains the app version and,
+      once Adjust has attributed the installation, the ad network, campaign, ad group and creative names from Adjust.
+      As with any internet request, both include your IP address, but neither contains an identifier of you or your
+      device. The one exception: if you withdraw consent (Section 6) while your device is
+      offline, the app keeps your old installation ID only to tell our server, once it is back online, to stop
+      sending notifications to it; that request contains nothing else.
     </p>
     <h3>Installation ID</h3>
     <p>
       After you agree, the app creates a random identifier for this installation and stores it on your device. It is
-      not derived from your device, your Google account or your advertising ID, and it is deleted when you clear the
-      app’s storage or uninstall the app. It lets our server tell installations apart without knowing who you are.
+      not derived from your device, your Google account or your advertising ID, and it is deleted when you withdraw
+      consent in the app’s Settings, clear the app’s storage or uninstall the app. It lets our server tell installations apart without knowing who you are.
     </p>
     <h3>Usage statistics (our server)</h3>
     <p>
       The app sends our server events about how it is used, including: app starts, page loads (without the address or
       domain), searches (the search engine’s domain, never your search terms), videos found and videos that cannot be
       downloaded, taps on the download button, downloads started, paused, resumed, finished, failed or already in your
-      downloads, files opened, shared or deleted, permission results, your answer on the consent screen, update
-      prompts, notifications received or opened and notification registration errors, and ad events (requested,
-      filled, failed, shown, clicked, closed, rewarded, estimated revenue). When videos are found on a page and for
-      downloads, an event includes <strong>only the domain name</strong> of the website, including any subdomain (for
+      downloads, files opened, shared or deleted, pages that stopped working (whether the page crashed or Android
+      ended it to free memory), permission results, onboarding tips shown (which tip, and how many times so far) and
+      how they ended (closed, download button tapped, or replaced by the next tip), changes to the app language made
+      in the app’s Settings (the previous and the new choice, either a language or “System default”), your answer on the consent screen, update prompts, notifications received or opened and notification registration errors,
+      background checks for interrupted downloads (what started the check: a message from our server, a scheduled check,
+      a stopped download, or the screen turning on or unlocking the phone; whether a reminder was shown or why not (no
+      interrupted downloads, already reminded, app in use, landscape orientation, night time, daily limit reached or
+      notifications off); the app’s Android standby bucket, which says how often you use the app; and, for a message
+      from our server, its batch ID; checks not started by the screen are reported each time they run, even when no
+      download was interrupted and you have not opened the app), the first time you open the app each day, whether
+      notifications are allowed (overall and for the “Finished downloads”, “Messages” and “Download reminders”
+      categories, and whether they were turned off after being allowed) with the standby bucket, and ad events (requested,
+      filled, failed, shown, clicked, closed, rewarded, estimated revenue). When videos are found on a page, when a page
+      stops working, and for downloads, an event includes <strong>only the domain name</strong> of the website, including any subdomain (for
       example <code>example.com</code> or <code>m.example.com</code>), or of the video’s server when the page is not
       known; never the full address, the page content, the video title or the file. Events also include technical
       details such as the video quality, file size and download duration, the ad unit, and the currency and ad source
@@ -255,7 +295,8 @@
       language. Each event also carries the app’s build type, your country setting, the number of days since
       installation, the ad network name from Adjust, the ad settings version and, if your installation takes part in
       a test of ad settings, its experiment group, plus a timestamp. We use this to understand which features and
-      websites work, to fix failures and to measure advertising. The data is stored in Google BigQuery.
+      websites work, to fix failures, to measure whether reminders and notifications reach you (for example how
+      reliably the app can run in the background and receive our messages on your device) and to measure advertising. The data is stored in Google BigQuery.
     </p>
     <h3>Advertising (Google AdMob)</h3>
     <p>
@@ -265,7 +306,9 @@
       under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>; see also
       <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information
       from apps that use its services</a>. In the EEA, the UK and Switzerland, a Google consent form (User Messaging
-      Platform) asks whether you allow personalised ads before any ad is requested. Our server also tells the app
+      Platform) asks whether you allow personalised ads before any ad is requested. Where the law requires it (for
+      example in the EEA, the UK, Switzerland and some US states), you can review or change your choices at any time
+      in the app’s <strong>Settings → Ad privacy options</strong>. Our server also tells the app
       whether and how often to show ads; that request contains the installation ID, the app version and the ad
       campaign names from Adjust.
     </p>
@@ -282,9 +325,15 @@
     <p>
       To deliver notifications, the app uses Firebase Cloud Messaging, provided by Google. Firebase creates a
       Firebase installation ID and a messaging token on your device. The app sends the token to our server together
-      with the installation ID, your time zone, the app language and the platform (Android), so that messages can be
-      sent at a sensible local time and in your language. Google processes this data under the
+      with the installation ID, your time zone, your language (the one chosen in the app, or your device language)
+      and the platform (Android), so that messages can be
+      sent at a sensible local time and in your language. Our server may also send messages that have no title, are not shown and
+      only start the check for interrupted downloads described in Section 2. Google processes this data under the
       <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy information</a>.
+      If you turn off <strong>Settings → Notifications from us</strong> in the app, the app asks our server to stop
+      sending notifications to this installation (retrying later if your device is offline) and stops updating the
+      token until you turn it back on. Notifications about your downloads, including the reminders and the scheduled
+      checks described in Section 2, are not affected.
     </p>
     <h3>What we do not collect</h3>
     <p>
@@ -296,7 +345,10 @@
     <p>
       If you contact us by email, we will receive your email address and the content of your message. We use it only
       to respond to you and keep it only as long as needed for that purpose. Our mailbox is provided by Google
-      (Gmail), so your message may be stored and processed on Google’s servers outside your country.
+      (Gmail), so your message may be stored and processed on Google’s servers outside your country. If you write to
+      us from the app’s Settings (Contact us, or the deletion request offered when you withdraw consent), the email is
+      pre-filled with the installation ID (and, for Contact us, the app version) so that we can find your data; you
+      can remove them before sending.
     </p>
 
     <h2>6. Your choices</h2>
@@ -304,11 +356,26 @@
       <li>You can delete any download, and its file, from the app’s Downloads page.</li>
       <li>You can reset or delete your advertising ID, and turn off ad personalisation, in Android
         <strong>Settings → Google → Ads</strong> (the exact path may vary by device).</li>
-      <li>You can turn off the app’s notifications, or only the “Messages” category, in Android settings.</li>
-      <li>To withdraw the agreement you gave on first launch, clear the app’s storage (next item) or uninstall the app:
-        the installation ID is deleted and statistics, attribution and notifications stop until you agree again. To
-        have the statistics already linked to your installation deleted from our server, email us before you clear
-        the storage, so that we can tell you how to find the installation ID we need to locate them.</li>
+      <li>You can turn off notifications from us in the app’s <strong>Settings → Notifications from us</strong>
+        (see Section 5), and turn off all of the app’s notifications, or only the “Messages” or “Download reminders” category, in Android
+        settings. Turning off reminders does not stop the background checks described in Section 2; withdrawing
+        consent does.</li>
+      <li>Where offered, you can change your choices about personalised ads in the app’s
+        <strong>Settings → Ad privacy options</strong>.</li>
+      <li>To withdraw the agreement you gave on first launch, open the app’s <strong>Settings → Withdraw
+        consent</strong>. On your device, the app immediately stops usage statistics and ads, deletes any statistics
+        not yet sent, sends Adjust a request to delete the data it holds about this device, deletes the
+        installation ID, and stops the background checks for interrupted downloads and deletes their reminder state
+        (Section 2). It then stops notifications from our server and deletes the messaging token and the Firebase
+        installation ID; if your device is offline, it does this once it is back online. If the app is closed before
+        it has finished, it finishes the next time it starts. Your downloads, browsing data and app preferences (such as
+        your notification setting and which onboarding tips you have already seen) stay on your device and are kept
+        if you agree again. The app returns to the first-launch screen, where you can agree again (with a new installation ID) or exit;
+        the app no longer uses Adjust on this device, even if you agree again. Statistics and attribution data our
+        server has already received are deleted at the end of the retention period in Section 10; to have them
+        deleted sooner, email us before you withdraw (the confirmation dialog offers a pre-filled email) so that we
+        can locate them by installation ID. Clearing the app’s storage or uninstalling the app also stops statistics,
+        attribution and notifications, but does not send Adjust a deletion request.</li>
       <li>To remove all download history and browser data (including cookies and website logins), clear the app’s
         storage in Android <strong>Settings → Apps → Web Video Downloader → Storage</strong> (the exact path may vary
         by device), or uninstall the app.</li>
@@ -324,7 +391,8 @@
       and for personalised advertising, given in Google’s consent form; you can withdraw consent at any time as
       described in Section 6, without affecting processing before the withdrawal. We rely on our
       <strong>legitimate interest</strong> (Article 6(1)(f) GDPR) for the version check and configuration requests
-      that carry no identifier, and for answering emails you send us. Google, Adjust and our hosting providers may
+      that carry no identifier, for the request that stops notifications to your old installation after you withdraw
+      consent (to give effect to your withdrawal), and for answering emails you send us. Google, Adjust and our hosting providers may
       process data outside the EEA, UK or Switzerland, including in the United States; they describe the safeguards
       they use for such transfers (such as standard contractual clauses) in their privacy policies. Depending on
       where you live, you may have the right to access, correct or delete personal data we hold about you, to object
@@ -338,8 +406,10 @@
       We do not sell personal information for money. Showing ads through Google AdMob and measuring installs through
       Adjust involve making identifiers such as the advertising ID and IP address available to those companies, which
       some US state privacy laws, such as the California Consumer Privacy Act, treat as “sharing” for cross-context
-      behavioural advertising. You can limit this by deleting your advertising ID or turning off ad personalisation in
-      Android settings (Section 6), and you can ask us to delete the data linked to your installation.
+      behavioural advertising. Where your state’s law requires it, the app’s <strong>Settings → Ad privacy
+      options</strong> lets you opt out of this for Google’s ads; it does not affect Adjust. You can also delete your
+      advertising ID or turn off ad personalisation in Android settings, or withdraw consent in the app (Section 6),
+      which also stops Adjust, and you can ask us to delete the data linked to your installation.
     </p>
 
     <h2>9. Children’s privacy</h2>
@@ -354,8 +424,8 @@
       Because your download history and browser data never leave your device (apart from the website domain names in
       the usage statistics), we do not retain them; they are deleted
       when you clear the app’s storage or uninstall the app. Usage statistics and attribution data linked to an
-      installation ID are kept for as long as we need them for the purposes in Section 5, and are deleted earlier if
-      you ask us to; a messaging token is no longer used
+      installation ID are deleted 14 months after we receive them, or earlier if you ask us to; once you withdraw
+      consent, no new data is linked to that installation ID. A messaging token is no longer used
       once the installation has been inactive for about 30 days. Requests to our server are encrypted in transit
       (HTTPS). Information collected by websites you visit is retained
       according to their policies. Pages served over plain <code>http://</code> are not encrypted in transit, as in
