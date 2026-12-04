@@ -89,7 +89,7 @@
       <a href="../">Web Video Downloader</a>
     </div>
     <h1>Privacy Policy</h1>
-    <div class="meta">Effective date: November 27, 2026 · Last updated: December 3, 2026</div>
+    <div class="meta">Effective date: November 27, 2026 · Last updated: December 4, 2026</div>
   </div>
 </header>
 
@@ -285,13 +285,21 @@
       download was interrupted and you have not opened the app), the first time you open the app each day, whether
       notifications are allowed (overall and for the “Finished downloads”, “Messages” and “Download reminders”
       categories, and whether they were turned off after being allowed) with the standby bucket, and ad events (requested,
-      filled, failed, shown, clicked, closed, rewarded, estimated revenue). When videos are found on a page, when a page
+      loaded, failed to load, failed to play, shown, viewable, clicked, landing, closed, reward earned, reward abandoned,
+      estimated revenue). When videos are found on a page, when a page
       stops working, and for downloads, an event includes <strong>only the domain name</strong> of the website, including any subdomain (for
       example <code>example.com</code> or <code>m.example.com</code>), or of the video’s server when the page is not
       known; never the full address, the page content, the video title or the file. Events also include technical
-      details such as the video quality, file size and download duration, the ad unit, and the currency and ad source
-      of estimated ad revenue. A failed download or ad is reported with a short error code (such as an HTTP status),
-      never the error message.
+      details such as the video quality, file size and download duration; for ads, the place in the app where the ad
+      appears, the ad format, the ad unit, the ad source that served the ad and the mediation group set up in the ad
+      network, whether the ad was requested in advance or while the app was waiting to show it, how long it took to load,
+      for a failed request whether it reached any ad source and how many it tried, when at least half of the ad started
+      to stay on screen for a full second, the time from an ad being shown to being clicked, which part of an ad shown in
+      a list you tapped (such as its title, icon or button), whether, within five seconds of a click, the app was covered
+      by another screen (such as a browser or app store) or left, whether you closed an ad shown in a list, the type and amount of a reward and
+      whether it counted, how long a rewarded ad was watched before it was closed without a reward, and the currency and
+      precision of estimated ad revenue. A failed download or ad is reported with a short error code (such as an HTTP status) and, for ads, its
+      category (such as no ad available or a network error), never the error message.
       Each batch also carries the installation ID, app version, Android version, device manufacturer and model, and
       language. Each event also carries the app’s build type, your country setting, the number of days since
       installation, the ad network name from Adjust, the ad settings version and, if your installation takes part in
